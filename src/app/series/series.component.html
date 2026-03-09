@@ -1,0 +1,62 @@
+
+<<div *ngIf="show" class="hero">
+
+  <div class="hero-container">
+
+    <img
+      class="hero-img"
+      [src]="show.image?.original"
+      alt="serie">
+
+    <div class="hero-content">
+
+      <h1 class="title">{{ show.name }}</h1>
+
+      <p class="rating">
+        ⭐ Rating: {{ show.rating?.average }}
+      </p>
+
+      <div class="summary" [innerHTML]="show.summary"></div>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- EPISODES -->
+
+<div class="container">
+
+<h2 class="section-title">Episodes</h2>
+
+<div class="cards">
+
+  <div class="card"
+       *ngFor="let ep of episodes | slice:0:8">
+
+      <h4>{{ ep.name }}</h4>
+
+      <p>Season {{ ep.season }}</p>
+      <p>Episode {{ ep.number }}</p>
+      <p>{{ ep.airdate }}</p>
+
+  </div>
+
+</div>
+
+
+<h2 class="section-title">Production Team</h2>
+
+<div class="cards">
+
+  <div class="card"
+       *ngFor="let member of crew">
+
+        <h4>{{ member.person.name }}</h4>
+        <p>{{ member.type }}</p>
+
+  </div>
+
+</div>
+
+</div>
