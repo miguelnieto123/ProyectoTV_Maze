@@ -15,6 +15,9 @@ export class TvmazeService {
     return this.http.get(`${this.baseUrl}/shows/40540`);
   }
 
+  getSeasons(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/shows/40540/seasons`);
+  }
   getEpisodes(): Observable<any> {
     return this.http.get(`${this.baseUrl}/shows/40540/episodes`);
   }

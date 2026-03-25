@@ -23,26 +23,28 @@
   </div>
 
 </div>
-<!-- EPISODES -->
+
 
 <div class="container">
 
-<h2 class="section-title">Episodes</h2>
+<div *ngIf="selectedSeason">
 
-<div class="cards">
+  <h2 class="section-title">
+    Episodes - Season {{ selectedSeason }}
+  </h2>
 
-  <div class="card"
-       *ngFor="let ep of episodes | slice:0:8">
-
+  <div class="cards">
+    <div class="card" *ngFor="let ep of filteredEpisodes">
       <h4>{{ ep.name }}</h4>
-
-      <p>Season {{ ep.season }}</p>
-      <p>Episode {{ ep.number }}</p>
-      <p>{{ ep.airdate }}</p>
-
+      <p>Ep {{ ep.number }}</p>
+    </div>
   </div>
 
 </div>
+
+
+</div>
+
 
 
 <h2 class="section-title">Production Team</h2>
@@ -59,4 +61,4 @@
 
 </div>
 
-</div>
+
